@@ -1,11 +1,9 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
   class Freezer
-
     # A freezer class for handling Array objects
     class Array < Object
-
       # Deep Freeze an Array
       #
       # @example
@@ -22,7 +20,6 @@ module IceNine
           Freezer.guarded_deep_freeze(entry, recursion_guard)
         end
       end
-
-    end # Array
-  end # Freezer
-end # IceNine
+    end
+  end
+end

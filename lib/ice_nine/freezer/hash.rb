@@ -1,11 +1,9 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
   class Freezer
-
     # A freezer class for handling Hash objects
     class Hash < Object
-
       # Deep Freeze a Hash
       #
       # @example
@@ -40,7 +38,6 @@ module IceNine
       end
 
       private_class_method :freeze_key_value_pairs
-
-    end # Hash
-  end # Freezer
-end # IceNine
+    end
+  end
+end

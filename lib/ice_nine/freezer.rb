@@ -1,10 +1,8 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
-
   # The default class that handles freezing objects
   class Freezer
-
     # Cache the Freezer classes returned for each type
     @freezer_cache = Hash.new do |cache, mod|
       freezer = nil
@@ -68,7 +66,7 @@ module IceNine
       freezer = name.split('::').reduce(self) do |mod, const|
         mod.const_lookup(const) or break mod
       end
-      freezer if freezer < self  # only return a descendant freezer
+      freezer if freezer < self # only return a descendant freezer
     end
 
     private_class_method :find
@@ -104,6 +102,5 @@ module IceNine
     class << self
       protected :const_lookup, :guarded_deep_freeze
     end
-
-  end # Freezer
-end # IceNine
+  end
+end

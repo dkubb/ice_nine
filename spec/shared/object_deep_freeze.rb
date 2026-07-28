@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 shared_examples 'IceNine::Freezer::Object.deep_freeze' do
   before do
@@ -6,7 +6,7 @@ shared_examples 'IceNine::Freezer::Object.deep_freeze' do
   end
 
   it 'returns the object' do
-    should be(value)
+    expect(subject).to be(value)
   end
 
   it 'freezes the object' do

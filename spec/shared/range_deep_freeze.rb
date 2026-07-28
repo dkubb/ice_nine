@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 shared_examples 'IceNine::Freezer::Range.deep_freeze' do
   it_behaves_like 'IceNine::Freezer::Object.deep_freeze'

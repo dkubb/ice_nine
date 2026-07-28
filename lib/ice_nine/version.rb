@@ -1,8 +1,6 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
-
   # Gem version
-  VERSION = '0.11.2'.freeze
-
-end # IceNine
+  VERSION = '0.11.2'
+end

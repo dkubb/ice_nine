@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 require 'spec_helper'
 require 'ice_nine'
@@ -6,7 +6,7 @@ require 'ice_nine'
 describe IceNine::Freezer, '.deep_freeze' do
   subject { object.deep_freeze(value) }
 
-  let(:object) { IceNine::Freezer }
+  let(:object) { described_class }
   let(:value)  { Object.new       }
 
   context 'when the object is not frozen' do
@@ -20,7 +20,7 @@ describe IceNine::Freezer, '.deep_freeze' do
     end
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'leaves the object frozen' do

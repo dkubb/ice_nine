@@ -1,11 +1,9 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
   class Freezer
-
     # A freezer class that does not freeze anything
     class NoFreeze < self
-
       # Pass through the object without freezing it
       #
       # @example
@@ -19,7 +17,6 @@ module IceNine
       def self.guarded_deep_freeze(object, _recursion_guard)
         object
       end
-
-    end # NoFreeze
-  end # Freezer
-end # IceNine
+    end
+  end
+end

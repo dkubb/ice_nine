@@ -1,26 +1,25 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 if ENV['COVERAGE'] == 'true'
   require 'simplecov'
 
   SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter[
-    SimpleCov::Formatter::HTMLFormatter,
+    SimpleCov::Formatter::HTMLFormatter
   ]
 
   SimpleCov.start do
     command_name 'spec:unit'
+    enable_coverage :branch
 
-    add_filter 'config'
     add_filter 'spec'
-    add_filter 'vendor'
 
-    minimum_coverage 100
+    minimum_coverage line: 100, branch: 100
   end
 end
 
 require 'ice_nine'
 
-Dir[Pathname(__dir__).join('shared/**/*.rb')].each(&Kernel.method(:require))
+Dir[Pathname(__dir__).join('shared/**/*.rb')].each { |file| require file }
 
 RSpec.configure do |config|
   config.expect_with :rspec do |expect_with|

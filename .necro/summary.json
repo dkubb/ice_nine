@@ -1,0 +1,27 @@
+{
+  "blocked": false,
+  "blocked_reason": null,
+  "dependency_changes": [
+    "removed mutant/mutant-rspec/mutant-license: dead git dependency (github: mbj/mutant) plus a private credentialed gem source (gem.mutant.dev) that no longer resolves and leaked a live-looking license credential in the Gemfile",
+    "removed bundler development_dependency pin (~> 2.2, >= 2.2.33) from ice_nine.gemspec: conflicted with Bundler 4.x and broke `bundle install` entirely",
+    "rspec: 3.8 -> 3.13",
+    "rake: moved from an unpinned gemspec development_dependency to Gemfile, pinned ~> 13.2",
+    "rubocop: dead ~> 0.27.1 (in deleted Gemfile.devtools, never actually loaded) -> ~> 1.75 in Gemfile",
+    "added rubocop-performance ~> 1.24 and rubocop-rspec ~> 3.6",
+    "simplecov: dead ~> 0.9.1 (in deleted Gemfile.devtools) -> ~> 0.22",
+    "yard: dead ~> 0.8.7.6 (in deleted Gemfile.devtools) -> ~> 0.9",
+    "added bundler-audit ~> 0.9 for security scanning",
+    "added explicit bigdecimal ~> 3.1 dependency: no longer a default gem since Ruby 3.4",
+    "replaced rbench (unmaintained since 2011, used only by benchmarks/speed.rb) with Ruby's own maintained benchmark stdlib",
+    "removed entire unused/dead devtools toolchain: Gemfile.devtools, Guardfile, .pelusa.yml, config/{devtools,flay,flog,mutant,reek,roodi,rubocop,yardstick}.yml (guard-*, flay, flog, reek, roodi, yardstick gems), none of which were ever actually wired into the checked-in Gemfile/Rakefile"
+  ],
+  "security_findings": [
+    "Hardcoded credential in version control: Gemfile embedded a live Basic Auth credential in a private gem source URL (https://oss:<redacted>@gem.mutant.dev/) for mutant-license. Resolved by removing the mutant toolchain entirely; the credential should be considered compromised and rotated/revoked by the original maintainer regardless, since it remains in prior git history.",
+    "bundler-audit check --update against the current ruby-advisory-db: no vulnerabilities found in the resulting dependency set.",
+    "Added gem.metadata['rubygems_mfa_required'] = 'true' plus source_code_uri/bug_tracker_uri/changelog_uri metadata to ice_nine.gemspec for RubyGems.org supply-chain hardening.",
+    "gem.files scoped to lib/LICENSE/README.md/TODO instead of `git ls-files` (previously shipped the entire repo, including specs, CI config and dotfiles, inside the built gem).",
+    "Added a dedicated bundler-audit CI job so future dependency vulnerabilities are caught automatically."
+  ],
+  "coverage_before": 0.0,
+  "coverage_after": 100.0
+}

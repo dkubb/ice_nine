@@ -1,16 +1,15 @@
 #!/usr/bin/env ruby
-
-# encoding: utf-8
+# frozen_string_literal: true
 
 # benchmark speed of deep freeze
 
-$LOAD_PATH.unshift File.expand_path('../../lib', __FILE__)
+$LOAD_PATH.unshift File.expand_path('../lib', __dir__)
 
-require 'rbench'
+require 'benchmark'
 require 'ice_nine'
 
 # @return [Hash]
-def self.nested(depth, width, array_length)
+def nested(depth, width, array_length)
   hash = {}
 
   1.upto(width) do |n|
@@ -18,17 +17,17 @@ def self.nested(depth, width, array_length)
   end
 
   unless depth == 1
-    hash[(width - 1).to_s] = array_length.times.map { nested(depth - 1, width, array_length) }
+    hash[(width - 1).to_s] = Array.new(array_length) { nested(depth - 1, width, array_length) }
     hash[width.to_s] = nested(depth - 1, width, array_length)
   end
 
   hash
 end
 
-hash = nested(3, 5, 500)
+hash  = nested(3, 5, 500)
 hash2 = nested(3, 5, 500)
 
-RBench.run do
-  report('deep_freeze')  { IceNine.deep_freeze(hash)   }
-  report('deep_freeze!') { IceNine.deep_freeze!(hash2) }
+Benchmark.bmbm do |x|
+  x.report('deep_freeze')  { IceNine.deep_freeze(hash)   }
+  x.report('deep_freeze!') { IceNine.deep_freeze!(hash2) }
 end

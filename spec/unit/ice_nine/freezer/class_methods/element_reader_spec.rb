@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 require 'spec_helper'
 require 'ice_nine/freezer'
@@ -25,7 +25,7 @@ describe IceNine::Freezer, '.[]' do
     end
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 
@@ -41,7 +41,7 @@ describe IceNine::Freezer, '.[]' do
     end
 
     after :all do
-      ::Application.send(:remove_const, :User)
+      Application.send(:remove_const, :User)
       Object.send(:remove_const, :Application)
     end
 
@@ -56,7 +56,7 @@ describe IceNine::Freezer, '.[]' do
     end
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 
@@ -65,7 +65,7 @@ describe IceNine::Freezer, '.[]' do
     let(:freezer) { IceNine::Freezer::Struct }
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 
@@ -73,7 +73,7 @@ describe IceNine::Freezer, '.[]' do
     let(:mod) { Object }
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 
@@ -81,7 +81,7 @@ describe IceNine::Freezer, '.[]' do
     let(:mod) { Class.new }
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 
@@ -89,7 +89,7 @@ describe IceNine::Freezer, '.[]' do
     let(:mod) { Module.new }
 
     it 'returns the freezer' do
-      should be_nil
+      expect(subject).to be_nil
     end
   end
 
@@ -104,7 +104,7 @@ describe IceNine::Freezer, '.[]' do
     end
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 
@@ -119,7 +119,7 @@ describe IceNine::Freezer, '.[]' do
     end
 
     after :all do
-      ::Mash.send(:remove_const, :State)
+      Mash.send(:remove_const, :State)
       Object.send(:remove_const, :Mash)
     end
 
@@ -132,7 +132,7 @@ describe IceNine::Freezer, '.[]' do
     end
 
     it 'returns the freezer' do
-      should be(freezer)
+      expect(subject).to be(freezer)
     end
   end
 end

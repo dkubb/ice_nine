@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 shared_examples 'IceNine.deep_freeze' do
   context 'with an Object' do
@@ -9,7 +9,7 @@ shared_examples 'IceNine.deep_freeze' do
     end
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'freezes the object' do
@@ -26,7 +26,7 @@ shared_examples 'IceNine.deep_freeze' do
       end
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'freezes the object' do
@@ -43,7 +43,7 @@ shared_examples 'IceNine.deep_freeze' do
     let(:value) { %w[a] }
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'freezes the object' do
@@ -60,7 +60,7 @@ shared_examples 'IceNine.deep_freeze' do
       end
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'freezes the object' do
@@ -77,7 +77,7 @@ shared_examples 'IceNine.deep_freeze' do
     let(:value) { { Object.new => Object.new } }
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'freezes the object' do
@@ -98,7 +98,7 @@ shared_examples 'IceNine.deep_freeze' do
       end
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'freezes the object' do
@@ -116,14 +116,14 @@ shared_examples 'IceNine.deep_freeze' do
   end
 
   context 'with a String' do
-    let(:value) { '' }
+    let(:value) { +'' }
 
     before do
       value.instance_eval { @a = '1' }
     end
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'freezes the object' do
@@ -140,7 +140,7 @@ shared_examples 'IceNine.deep_freeze' do
       end
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'freezes the object' do
@@ -154,11 +154,11 @@ shared_examples 'IceNine.deep_freeze' do
   end
 
   context 'with a Struct' do
-    let(:value) { klass.new(%w[ 1 2 ]) }
-    let(:klass) { Struct.new(:a)       }
+    let(:value) { klass.new(%w[1 2]) }
+    let(:klass) { Struct.new(:a) }
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'freezes the object' do
@@ -175,7 +175,7 @@ shared_examples 'IceNine.deep_freeze' do
       end
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'freezes the object' do
@@ -196,7 +196,7 @@ shared_examples 'IceNine.deep_freeze' do
     end
 
     it 'returns the object' do
-      should be(value)
+      expect(subject).to be(value)
     end
 
     it 'freezes the object' do
@@ -213,7 +213,7 @@ shared_examples 'IceNine.deep_freeze' do
       end
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'freezes the object' do
@@ -231,11 +231,11 @@ shared_examples 'IceNine.deep_freeze' do
       let(:value) { value }
 
       it 'returns the object' do
-        should be(value)
+        expect(subject).to be(value)
       end
 
       it 'does not freeze the object' do
-        expect { subject }.to_not change(value, :frozen?).from(value.frozen?)
+        expect { subject }.not_to change(value, :frozen?).from(value.frozen?)
       end
     end
   end

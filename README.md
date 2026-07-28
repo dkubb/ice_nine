@@ -5,15 +5,9 @@ Deep freeze ruby objects
 
 [![Gem Version](https://badge.fury.io/rb/ice_nine.svg)][gem]
 [![Build Status](https://github.com/dkubb/ice_nine/actions/workflows/ci.yml/badge.svg)][ci]
-[![Code Climate](https://codeclimate.com/github/dkubb/ice_nine.png)][codeclimate]
-[![Inline docs](http://inch-ci.org/github/dkubb/ice_nine.svg?branch=master)][inch]
 
 [gem]: https://rubygems.org/gems/ice_nine
 [ci]: https://github.com/dkubb/ice_nine/actions/
-[travis]: https://travis-ci.org/dkubb/ice_nine
-[gemnasium]: https://gemnasium.com/dkubb/ice_nine
-[codeclimate]: https://codeclimate.com/github/dkubb/ice_nine
-[inch]: http://inch-ci.org/github/dkubb/ice_nine
 
 Examples
 --------
@@ -39,6 +33,25 @@ require 'ice_nine/core_ext/object'
 object = Object.new
 object.deep_freeze
 ```
+
+Requirements
+------------
+
+ice_nine requires Ruby 3.3 or newer, and is tested against Ruby 3.3, 3.4
+and 4.0.
+
+Development
+-----------
+
+```shell
+bundle install
+bundle exec rake      # runs the spec suite and RuboCop
+bundle exec rspec     # spec suite only
+bundle exec rubocop   # lint only
+```
+
+Set `COVERAGE=true` when running the spec suite to generate a SimpleCov
+report under `coverage/`; the suite enforces 100% line and branch coverage.
 
 Contributing
 ------------

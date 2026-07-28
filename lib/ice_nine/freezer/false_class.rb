@@ -1,10 +1,8 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
   class Freezer
-
     # Skip freezing false objects
     class FalseClass < NoFreeze; end
-
-  end # Freezer
-end # IceNine
+  end
+end

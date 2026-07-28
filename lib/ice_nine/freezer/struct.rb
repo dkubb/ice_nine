@@ -1,10 +1,8 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
   class Freezer
-
     # A freezer class for handling Struct objects
     class Struct < Array; end
-
-  end # Freezer
-end # IceNine
+  end
+end

@@ -1,6 +1,7 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
-require File.expand_path('../lib/ice_nine/version', __FILE__)
+require 'English'
+require_relative 'lib/ice_nine/version'
 
 Gem::Specification.new do |gem|
   gem.name        = 'ice_nine'
@@ -13,12 +14,13 @@ Gem::Specification.new do |gem|
   gem.license     = 'MIT'
 
   gem.require_paths    = %w[lib]
-  gem.files            = `git ls-files`.split($/)
-  gem.test_files       = `git ls-files -- spec/{unit,integration}`.split($/)
+  gem.files            = `git ls-files -- lib LICENSE README.md TODO`.split($INPUT_RECORD_SEPARATOR)
   gem.extra_rdoc_files = %w[LICENSE README.md TODO]
 
-  gem.required_ruby_version = '>= 2.7.3'
+  gem.required_ruby_version = '>= 3.3'
 
-  gem.add_development_dependency('bundler', '~> 2.2',  '>= 2.2.33')
-  gem.add_development_dependency('rake',    '~> 13.0', '>= 13.0.6')
+  gem.metadata['rubygems_mfa_required'] = 'true'
+  gem.metadata['changelog_uri']         = "#{gem.homepage}/blob/master/README.md"
+  gem.metadata['source_code_uri']       = gem.homepage
+  gem.metadata['bug_tracker_uri']       = "#{gem.homepage}/issues"
 end

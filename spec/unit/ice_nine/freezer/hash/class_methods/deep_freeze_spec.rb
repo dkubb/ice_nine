@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 require 'spec_helper'
 require 'ice_nine'
@@ -10,7 +10,9 @@ describe IceNine::Freezer::Hash, '.deep_freeze' do
 
   context 'with a Hash object having a default proc' do
     let(:value) do
+      # rubocop:disable Lint/EmptyBlock -- only the Proc's frozen state is under test
       Hash.new {}.update(Object.new => Object.new)
+      # rubocop:enable Lint/EmptyBlock
     end
 
     it_behaves_like 'IceNine::Freezer::Hash.deep_freeze'
@@ -22,7 +24,7 @@ describe IceNine::Freezer::Hash, '.deep_freeze' do
 
   context 'with a Hash object having a default value' do
     let(:value) do
-      Hash.new('').update(Object.new => Object.new)
+      Hash.new(+'').update(Object.new => Object.new)
     end
 
     it_behaves_like 'IceNine::Freezer::Hash.deep_freeze'
@@ -31,7 +33,7 @@ describe IceNine::Freezer::Hash, '.deep_freeze' do
       expect(subject.default).to be_frozen
     end
 
-    context 'that is a circular reference' do
+    context 'with a default value that is a circular reference' do
       before { value.default = value }
 
       it_behaves_like 'IceNine::Freezer::Hash.deep_freeze'

@@ -1,11 +1,9 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
   class Freezer
-
     # A freezer class for handling Object instances
     class Object < self
-
       # Deep Freeze an object
       #
       # @example
@@ -41,9 +39,11 @@ module IceNine
       end
 
       private_class_method :freeze_instance_variables
+    end
 
-    end # Object
-
+    # Freeze BasicObject instances using the same strategy as Object
+    #
+    # @api private
     BasicObject = Object
-  end # Freezer
-end # IceNine
+  end
+end

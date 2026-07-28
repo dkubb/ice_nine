@@ -1,13 +1,10 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
-
   # Core Ruby extensions
   module CoreExt
-
     # Extend Object with deep freezing
     module Object
-
       # Deep freeze an object
       #
       # @example
@@ -33,10 +30,9 @@ module IceNine
       def deep_freeze!
         IceNine.deep_freeze!(self)
       end
-
-    end # Object
-  end # CoreExt
-end # IceNine
+    end
+  end
+end
 
 # Add Object#deep_freeze
 Object.instance_eval { include IceNine::CoreExt::Object }

@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 require 'spec_helper'
 require 'ice_nine'
@@ -7,7 +7,7 @@ require 'delegate'
 describe IceNine, '.deep_freeze' do
   subject { object.deep_freeze(value) }
 
-  let(:object) { IceNine }
+  let(:object) { described_class }
 
   context 'with a shallowly frozen value' do
     let(:value) { ['a', %w[b c]].freeze }
@@ -17,5 +17,5 @@ describe IceNine, '.deep_freeze' do
     end
   end
 
-  it_should_behave_like 'IceNine.deep_freeze'
+  it_behaves_like 'IceNine.deep_freeze'
 end

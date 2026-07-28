@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 shared_examples 'IceNine::Freezer::Hash.deep_freeze' do
   it_behaves_like 'IceNine::Freezer::Object.deep_freeze'
@@ -13,11 +13,11 @@ shared_examples 'IceNine::Freezer::Hash.deep_freeze' do
 
   if RUBY_VERSION >= '1.9' && RUBY_ENGINE == 'rbx'
     it 'does not freeze the state' do
-      expect(subject.instance_variable_get(:@state)).to_not be_frozen
+      expect(subject.instance_variable_get(:@state)).not_to be_frozen
     end
 
     it 'does not freeze the entries' do
-      expect(subject.instance_variable_get(:@entries)).to_not be_frozen
+      expect(subject.instance_variable_get(:@entries)).not_to be_frozen
     end
   end
 end

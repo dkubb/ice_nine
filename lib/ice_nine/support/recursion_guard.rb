@@ -1,20 +1,18 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 module IceNine
-
   # Protect against infinite recursion
   #
   # @private
   class RecursionGuard
-
     # Protects against infinite recursion by never yielding with the same
     # object more than once.
     class ObjectSet < self
-
       # Initialize a recursion guard
       #
       # @return [undefined]
       def initialize
+        super
         @object_ids = {}
       end
 
@@ -32,15 +30,14 @@ module IceNine
       def guard(object)
         caller_object_id = object.__id__
         return object if @object_ids.key?(caller_object_id)
+
         @object_ids[caller_object_id] = nil
         yield
       end
-
-    end # ObjectSet
+    end
 
     # Protects against infinite recursion by not yielding with frozen objects
     class Frozen < self
-
       # Guard against recursively calling a block with the same frozen object
       #
       # @param [Object] object
@@ -48,10 +45,9 @@ module IceNine
       # @return [Object]
       def guard(object)
         return object if object.frozen?
+
         yield
       end
-
-    end # Frozen
-
-  end # RecursionGuard
-end # IceNine
+    end
+  end
+end

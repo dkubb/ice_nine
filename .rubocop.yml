@@ -1,8 +1,93 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rspec
+
 AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  SuggestExtensions: false
   Exclude:
-    - 'Gemfile'
-    - 'Gemfile.devtools'
     - 'benchmarks/**/*'
-    - 'ice_nine.gemspec'
     - 'vendor/**/*'
-    - 'Guardfile'
+
+# This codebase favours a very dense, "one class/module per concept" style
+# with lots of tiny classes (e.g. lib/ice_nine/freezer/*.rb), so the
+# class-level documentation cop is enough; per-file/module-length limits
+# below are relaxed to match that style rather than forcing artificial
+# splits.
+Style/Documentation:
+  Enabled: true
+
+Style/ClassAndModuleChildren:
+  Exclude:
+    - 'spec/**/*_spec.rb'
+
+Metrics/ClassLength:
+  Max: 100
+
+Metrics/ModuleLength:
+  Max: 100
+  Exclude:
+    - 'spec/**/*'
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - 'ice_nine.gemspec'
+
+# The library re-opens IceNine::Freezer for each supported Ruby core class,
+# so short single-purpose subclasses are idiomatic here, not a smell.
+Style/EmptyMethod:
+  EnforcedStyle: expanded
+
+Layout/LineLength:
+  Max: 100
+
+RSpec/MultipleMemoizedHelpers:
+  Enabled: false
+
+RSpec/NestedGroups:
+  Max: 5
+
+RSpec/ExampleLength:
+  Enabled: false
+
+RSpec/MultipleExpectations:
+  Enabled: false
+
+# The suite consistently defines a single `subject` per example group and
+# references it explicitly for readability in multi-line expectations
+# instead of relying on the implicit `is_expected` syntax.
+RSpec/NamedSubject:
+  Enabled: false
+
+# These doubles stand in for arbitrary opaque objects that are only ever
+# identity-compared (`be(...)`); there is no real interface to verify them
+# against.
+RSpec/VerifiedDoubles:
+  Enabled: false
+
+# element_reader_spec.rb intentionally defines and removes real global
+# constants (Hash::Test, Application::User, Mash::State, ...) to exercise
+# IceNine::Freezer's name-based constant lookup across namespaces -- that is
+# the exact behaviour under test, not a leaky-state accident stub_const
+# would paper over.
+RSpec/RemoveConst:
+  Exclude:
+    - 'spec/unit/ice_nine/freezer/class_methods/element_reader_spec.rb'
+
+RSpec/LeakyConstantDeclaration:
+  Exclude:
+    - 'spec/unit/ice_nine/freezer/class_methods/element_reader_spec.rb'
+
+RSpec/BeforeAfterAll:
+  Exclude:
+    - 'spec/unit/ice_nine/freezer/class_methods/element_reader_spec.rb'
+
+Lint/ConstantDefinitionInBlock:
+  Exclude:
+    - 'spec/unit/ice_nine/freezer/class_methods/element_reader_spec.rb'
+
+Lint/EmptyClass:
+  Exclude:
+    - 'spec/unit/ice_nine/freezer/class_methods/element_reader_spec.rb'

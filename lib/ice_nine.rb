@@ -1,4 +1,4 @@
-# encoding: utf-8
+# frozen_string_literal: true
 
 require 'ice_nine/support/recursion_guard'
 
@@ -20,7 +20,6 @@ require 'ice_nine/version'
 
 # Base IceNine module
 module IceNine
-
   # Deep Freeze an object
   #
   # @example
@@ -55,5 +54,4 @@ module IceNine
   def self.deep_freeze!(object)
     Freezer.deep_freeze!(object)
   end
-
-end # IceNine
+end
