@@ -10,9 +10,8 @@ describe IceNine::Freezer::Hash, '.deep_freeze' do
 
   context 'with a Hash object having a default proc' do
     let(:value) do
-      # rubocop:disable Lint/EmptyBlock -- only the Proc's frozen state is under test
+      # rubocop:disable-next Lint/EmptyBlock -- only the Proc's frozen state is under test
       Hash.new {}.update(Object.new => Object.new)
-      # rubocop:enable Lint/EmptyBlock
     end
 
     it_behaves_like 'IceNine::Freezer::Hash.deep_freeze'
